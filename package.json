@@ -1,0 +1,18 @@
+{
+  "name": "sequenzy-action",
+  "version": "1.0.0",
+  "description": "Official GitHub Action for sending transactional emails, managing subscribers, and triggering lifecycle events via Sequenzy.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sequenzy/sequenzy-action.git"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

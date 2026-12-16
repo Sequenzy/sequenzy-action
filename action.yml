@@ -1,0 +1,86 @@
+name: "Sequenzy Email & Lifecycle"
+description: "Send transactional emails, manage subscribers, and trigger lifecycle events from GitHub Actions using Sequenzy."
+author: "Sequenzy"
+branding:
+  icon: "mail"
+  color: "orange"
+inputs:
+  api_key:
+    description: "Sequenzy API key (pass via secrets.SEQUENZY_API_KEY)"
+    required: true
+  action:
+    description: "Operation to run: send_email, trigger_event, add_subscriber, add_tag, or remove_tag"
+    required: false
+    default: "send_email"
+  base_url:
+    description: "Sequenzy API base URL"
+    required: false
+    default: "https://api.sequenzy.com/api/v1"
+  to:
+    description: "Recipient email address (required for send_email)"
+    required: false
+  slug:
+    description: "Saved Sequenzy transactional template slug (send_email)"
+    required: false
+  subject:
+    description: "Email subject when sending without a template slug (send_email)"
+    required: false
+  body:
+    description: "HTML email body when sending without a template slug (send_email)"
+    required: false
+  reply_to:
+    description: "Optional Reply-To address (send_email)"
+    required: false
+  variables:
+    description: "Optional JSON object of template variables (send_email)"
+    required: false
+  idempotency_key:
+    description: "Optional idempotency key (send_email)"
+    required: false
+  email:
+    description: "Subscriber email address (trigger_event, add_subscriber, add_tag, remove_tag)"
+    required: false
+  external_id:
+    description: "Subscriber external ID (trigger_event, add_subscriber)"
+    required: false
+  first_name:
+    description: "Subscriber first name (add_subscriber)"
+    required: false
+  last_name:
+    description: "Subscriber last name (add_subscriber)"
+    required: false
+  tags:
+    description: "Comma-separated tags or JSON array of tags (add_subscriber)"
+    required: false
+  lists:
+    description: "Comma-separated list IDs or JSON array (add_subscriber; pass '[]' to skip default lists)"
+    required: false
+  custom_attributes:
+    description: "Optional JSON object of custom attributes (add_subscriber)"
+    required: false
+  tag:
+    description: "Single tag name (add_tag, remove_tag)"
+    required: false
+  event:
+    description: "Event name to trigger (trigger_event)"
+    required: false
+  event_id:
+    description: "Optional idempotent event ID (trigger_event)"
+    required: false
+  properties:
+    description: "Optional JSON object of event properties (trigger_event)"
+    required: false
+  timeout_ms:
+    description: "HTTP request timeout in milliseconds"
+    required: false
+    default: "15000"
+outputs:
+  email_send_id:
+    description: "Delivery receipt emailSendId returned by send_email"
+  job_id:
+    description: "Queue jobId returned by send_email (when present)"
+  response_json:
+    description: "Raw JSON response body from the Sequenzy API"
+runs:
+  using: "node20"
+  main: "src/index.js"
